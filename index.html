@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eceef2" media="(prefers-color-scheme: light)">
+<title>Italian Glue Sheet</title>
+<style>
+:root{
+  --bg:#eceef2; --plate:#ffffff; --ink:#14161a; --mut:#5f6673; --line:#e2e5eb;
+  --hair:rgba(20,22,26,.09);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+  --sys:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --pad:14px;
+}
+.fam-say  {--fill:#1447c9; --tint:#eaf0ff;}
+.fam-sound{--fill:#6d3bc4; --tint:#f2ecff;}
+.fam-build{--fill:#0b7a4b; --tint:#e6f6ee;}
+.fam-verb {--fill:#0e6b8a; --tint:#e6f4f9;}
+.fam-glue {--fill:#a15c00; --tint:#fdf1de;}
+.fam-fix  {--fill:#c2231c; --tint:#feecea;}
+.fam-trap {--fill:#1d2026; --tint:#f2f3f5;}
+
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f1115; --plate:#181b21; --ink:#f2f4f7; --mut:#9aa3b2; --line:#262b34;
+        --hair:rgba(255,255,255,.10);}
+  .fam-say  {--fill:#5c8cff; --tint:#141c33;}
+  .fam-sound{--fill:#a586f5; --tint:#1e1730;}
+  .fam-build{--fill:#3fc98a; --tint:#0f2620;}
+  .fam-verb {--fill:#4ec0e0; --tint:#0e222a;}
+  .fam-glue {--fill:#e6a03c; --tint:#2a2013;}
+  .fam-fix  {--fill:#ff6b60; --tint:#2d1614;}
+  .fam-trap {--fill:#c9ced8; --tint:#20242b;}
+}
+
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sys);
+     font-size:16px;line-height:1.4;padding-bottom:64px;
+     padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);}
+
+/* ---------- sticky index: the signature ---------- */
+.bar{position:sticky;top:0;z-index:50;background:var(--bg);
+     padding:calc(env(safe-area-inset-top) + 8px) var(--pad) 8px;
+     border-bottom:1px solid var(--line)}
+.barTop{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.barTitle{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.barNow{font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+        text-transform:uppercase;color:var(--mut);margin-left:auto}
+.chips{display:flex;gap:5px}
+.chip{flex:1;height:26px;border:0;border-radius:6px;padding:0;
+      font-family:var(--mono);font-size:11px;font-weight:600;color:#fff;
+      background:var(--fill);opacity:.34;cursor:pointer;-webkit-tap-highlight-color:transparent;
+      transition:opacity .18s}
+.chip.on{opacity:1}
+.find{width:100%;margin-top:8px;height:34px;border-radius:8px;border:1px solid var(--line);
+      background:var(--plate);color:var(--ink);font-size:15px;font-family:var(--sys);
+      padding:0 12px;-webkit-appearance:none}
+.find::placeholder{color:var(--mut)}
+
+/* ---------- legend ---------- */
+.legend{padding:16px var(--pad) 4px}
+.legend h1{font-size:30px;font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:0 0 6px}
+.legend p{margin:0 0 14px;font-size:14px;color:var(--mut)}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.keyItem{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mut)}
+.swatch{width:12px;height:12px;border-radius:3px;background:var(--fill);flex:none}
+.keyItem b{color:var(--ink);font-weight:700}
+
+/* ---------- sections ---------- */
+.sec{scroll-margin-top:112px;margin:18px var(--pad) 0}
+.head{background:var(--fill);border-radius:12px 12px 0 0;padding:12px 14px 11px;
+      display:flex;align-items:flex-end;gap:10px}
+.num{font-size:38px;font-weight:800;letter-spacing:-.05em;line-height:.82;color:#fff;opacity:.42}
+.fam-trap .num,.fam-trap .htitle,.fam-trap .hkick{color:var(--plate)}
+.htitle{color:#fff;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.hkick{color:#fff;opacity:.68;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;
+       text-transform:uppercase;display:block;margin-bottom:3px}
+.body{background:var(--plate);border-radius:0 0 12px 12px;overflow:hidden}
+.note{padding:11px 14px;font-size:13.5px;color:var(--mut);border-bottom:1px solid var(--hair)}
+.note b{color:var(--ink)}
+.sub{padding:9px 14px 8px;background:var(--tint);font-family:var(--mono);font-size:10px;
+     letter-spacing:.12em;text-transform:uppercase;color:var(--fill);font-weight:700;
+     border-bottom:1px solid var(--hair)}
+
+/* ---------- rows ---------- */
+.row{padding:10px 14px;border-bottom:1px solid var(--hair)}
+.row:last-child{border-bottom:0}
+.it{font-size:18px;font-weight:700;letter-spacing:-.01em;color:var(--fill);line-height:1.25}
+.it em{font-style:normal;color:var(--mut);font-weight:600}
+.en{font-size:13.5px;color:var(--mut);margin-top:1px}
+.ex{margin-top:6px;padding:6px 9px;background:var(--tint);border-radius:6px;
+    font-size:13.5px;font-style:italic;color:var(--ink)}
+.hint{font-size:12px;color:var(--mut);margin-top:3px}
+
+/* dense word list */
+.words{padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--hair)}
+.words:last-child{border-bottom:0}
+.w{background:var(--tint);border-radius:6px;padding:4px 8px;font-size:13.5px;line-height:1.35}
+.w b{color:var(--fill);font-weight:700}
+.w s{text-decoration:none;color:var(--mut)}
+
+/* conversion rules */
+.rule{padding:9px 14px;border-bottom:1px solid var(--hair)}
+.rule:last-child{border-bottom:0}
+.f{font-family:var(--mono);font-size:14.5px;font-weight:600;color:var(--fill)}
+.rule .ex{font-style:normal;background:transparent;padding:2px 0 0;font-size:13px;color:var(--mut)}
+
+/* mini grids */
+.grid{width:100%;border-collapse:collapse;font-size:14.5px}
+.grid th{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+         color:var(--mut);font-weight:700;text-align:left;padding:8px 14px 6px;
+         border-bottom:1px solid var(--hair)}
+.grid td{padding:8px 14px;border-bottom:1px solid var(--hair);vertical-align:top}
+.grid tr:last-child td{border-bottom:0}
+.grid .lab{color:var(--mut);font-size:13px}
+.grid .val{font-weight:700;color:var(--fill)}
+
+/* traps */
+.trap{padding:10px 14px;border-bottom:1px solid var(--hair);display:flex;gap:10px;align-items:baseline}
+.trap:last-child{border-bottom:0}
+.trapIt{font-size:17px;font-weight:800;color:var(--ink);flex:none;min-width:96px}
+.trapBox{flex:1}
+.trapReal{font-size:14px;font-weight:700;color:var(--ink)}
+.trapWhy{font-size:12.5px;color:var(--mut);margin-top:1px}
+
+.stack{padding:11px 14px;border-bottom:1px solid var(--hair);font-size:15px;line-height:1.5}
+.stack:last-child{border-bottom:0}
+.stack b{color:var(--fill);font-weight:700}
+.foot{margin:22px var(--pad) 0;padding:14px;background:var(--plate);border-radius:12px;
+      font-size:14px;color:var(--mut);border-left:4px solid #1447c9}
+.foot b{color:var(--ink)}
+.empty{padding:24px 14px;text-align:center;color:var(--mut);font-size:14px;display:none}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="barTop">
+    <span class="barTitle">Italian Glue Sheet</span>
+    <span class="barNow" id="now">Say it</span>
+  </div>
+  <div class="chips" id="chips">
+    <button class="chip fam-say on"   data-go="s1">1</button>
+    <button class="chip fam-sound"    data-go="s2">2</button>
+    <button class="chip fam-build"    data-go="s3">3</button>
+    <button class="chip fam-say"      data-go="s4">4</button>
+    <button class="chip fam-verb"     data-go="s5">5</button>
+    <button class="chip fam-verb"     data-go="s6">6</button>
+    <button class="chip fam-glue"     data-go="s7">7</button>
+    <button class="chip fam-fix"      data-go="s8">8</button>
+    <button class="chip fam-trap"     data-go="s9">9</button>
+    <button class="chip fam-say"      data-go="s10">10</button>
+  </div>
+  <input class="find" id="find" type="search" placeholder="Filter — type English or Italian" autocomplete="off" autocorrect="off" spellcheck="false">
+</div>
+
+<div class="legend">
+  <h1>Everything your Spanish and&nbsp;French won't hand you.</h1>
+  <p>Italian is Spanish vocabulary in French clothes, spoken exactly as spelled, every word ending in a vowel. Learn the glue, not the words.</p>
+  <div class="key">
+    <div class="keyItem fam-say"><span class="swatch"></span><span><b>Say it</b> — frames</span></div>
+    <div class="keyItem fam-sound"><span class="swatch"></span><span><b>Sound it</b> — reading aloud</span></div>
+    <div class="keyItem fam-build"><span class="swatch"></span><span><b>Build it</b> — word rules</span></div>
+    <div class="keyItem fam-verb"><span class="swatch"></span><span><b>Wire it</b> — verbs, preps</span></div>
+    <div class="keyItem fam-glue"><span class="swatch"></span><span><b>Glue</b> — unguessable</span></div>
+    <div class="keyItem fam-fix"><span class="swatch"></span><span><b>Rescue</b> — when lost</span></div>
+    <div class="keyItem fam-trap"><span class="swatch"></span><span><b>Hazard</b> — false friends</span></div>
+  </div>
+</div>
+
+<div class="empty" id="empty">Nothing matches. Clear the filter.</div>
+
+<!-- 1 -->
+<section class="sec fam-say" id="s1" data-name="Say it">
+  <div class="head"><span class="num">1</span><span><span class="hkick">If you read one thing</span><span class="htitle">The five frames</span></span></div>
+  <div class="body">
+    <div class="note">These five carry about 80% of daily need. Plug in any noun or infinitive.</div>
+    <div class="row"><div class="it">Vorrei ___</div><div class="en">I'd like — noun <em>or</em> infinitive</div><div class="ex">Vorrei un caffè. Vorrei pagare. Vorrei vedere la camera.</div></div>
+    <div class="row"><div class="it">Posso ___ ?</div><div class="en">May I, can I — infinitive</div><div class="ex">Posso entrare? Posso provare? Posso sedermi?</div></div>
+    <div class="row"><div class="it">Può ___ ?</div><div class="en">Could you (polite) — infinitive</div><div class="ex">Può ripetere? Può aiutarmi? Può chiamare un taxi?</div></div>
+    <div class="row"><div class="it">C'è ___ ? &nbsp;·&nbsp; Dov'è ___ ?</div><div class="en">Is there / where is — noun</div><div class="ex">C'è un bagno? Dov'è la stazione?</div></div>
+    <div class="row"><div class="it">Quanto costa? &nbsp;·&nbsp; A che ora?</div><div class="en">How much / what time — complete as-is</div></div>
+    <div class="row"><div class="it">Un tavolo per due, per favore.</div><div class="en">Sixth free move: Italian accepts a bare noun + per favore. No verb required. Ever.</div></div>
+    <div class="row"><div class="it">Questo, per favore. &nbsp;·&nbsp; Quello.</div><div class="en">Seventh free move: point at it. This is an infinite vocabulary bypass.</div></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="sec fam-sound" id="s2" data-name="Sound it">
+  <div class="head"><span class="num">2</span><span><span class="hkick">In sounds you already own</span><span class="htitle">Reading it aloud</span></span></div>
+  <div class="body">
+    <div class="note">Every letter is pronounced. Nothing is silent except <b>h</b>, which is always silent.</div>
+    <div class="row"><div class="it">c / g + e, i</div><div class="en">English <b>ch</b> / <b>j</b> — ciao = chow, gelato = jelato</div></div>
+    <div class="row"><div class="it">ch / gh</div><div class="en">hard <b>k</b> / <b>g</b> — chi = kee, spaghetti</div></div>
+    <div class="row"><div class="it">gn</div><div class="en">Spanish <b>ñ</b>, identical</div></div>
+    <div class="row"><div class="it">gli</div><div class="en">old-Castilian <b>ll</b> as in llave, identical</div></div>
+    <div class="row"><div class="it">sc + e, i</div><div class="en">French <b>ch</b> — scena, sciare</div></div>
+    <div class="row"><div class="it">sc + a, o, u</div><div class="en"><b>sk</b> — scusi = SKOO-zee</div></div>
+    <div class="row"><div class="it">z / zz</div><div class="en"><b>ts</b> — grazie = GRAHT-tsyeh, pizza</div></div>
+    <div class="row"><div class="it">r &nbsp;·&nbsp; vowels</div><div class="en">Spanish tapped r. Five pure Spanish vowels — no French nasals, no schwa. Final <b>-e</b> is a full <em>eh</em>.</div></div>
+    <div class="row"><div class="it">Double consonants are real</div><div class="en">Held longer, and they change meaning</div><div class="ex">pena (pain) ≠ penna (pen) · ano ≠ anno (year)</div></div>
+    <div class="row"><div class="it">Stress</div><div class="en">Second-to-last syllable by default. A written accent means the last: città, perché, però. Verbs in -ano / -ono stress early: PAR-la-no.</div></div>
+    <div class="row"><div class="it">Two habits to unlearn</div><div class="en">ch is never French <em>sh</em>. There is no Castilian <em>th</em> for c or z.</div></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="sec fam-build" id="s3" data-name="Build it">
+  <div class="head"><span class="num">3</span><span><span class="hkick">Turn a word you have into a word you need</span><span class="htitle">The conversion engine</span></span></div>
+  <div class="body">
+    <div class="sub">Spanish → Italian</div>
+    <div class="rule"><div class="f">-ción → -zione</div><div class="ex">nación → nazione · estación → stazione</div></div>
+    <div class="rule"><div class="f">-dad / -tad → -tà</div><div class="ex">ciudad → città · verdad → verità · libertad → libertà</div></div>
+    <div class="rule"><div class="f">-ble → -bile</div><div class="ex">posible → possibile</div></div>
+    <div class="rule"><div class="f">-ar / -er / -ir → -are / -ere / -ire</div><div class="ex">comprar → comprare · vender → vendere · partir → partire</div></div>
+    <div class="rule"><div class="f">-ado / -ido → -ato / -ito</div><div class="ex">hablado → parlato · salido → uscito</div></div>
+    <div class="rule"><div class="f">es- + consonant → s-</div><div class="ex">escuela → scuola · escribir → scrivere · estómago → stomaco</div></div>
+    <div class="rule"><div class="f">h- → f-</div><div class="ex">hacer → fare · hijo → figlio · hoja → foglia · hambre → fame · humo → fumo</div></div>
+    <div class="rule"><div class="f">-ch- → -tt-</div><div class="ex">noche → notte · leche → latte · ocho → otto · hecho → fatto · mucho → molto</div></div>
+    <div class="rule"><div class="f">-j- → -gli- or -cchi-</div><div class="ex">mejor → migliore · hijo → figlio · ojo → occhio · viejo → vecchio</div></div>
+    <div class="rule"><div class="f">ll- → chi- / pi-</div><div class="ex">llave → chiave · llamar → chiamare · llover → piovere · lleno → pieno</div></div>
+    <div class="rule"><div class="f">j- → gi-</div><div class="ex">joven → giovane · jugar → giocare · junio → giugno</div></div>
+    <div class="rule"><div class="f">ue / ie flatten</div><div class="ex">puerta → porta · fuego → fuoco · tiempo → tempo · muerto → morto</div></div>
+    <div class="rule"><div class="f">-b- often → -v-</div><div class="ex">caballo → cavallo · deber → dovere · haber → avere</div></div>
+    <div class="rule"><div class="f">plural -s → vowel swap</div><div class="ex">libros → libri · casas → case · noches → notti</div></div>
+
+    <div class="sub">French → Italian</div>
+    <div class="rule"><div class="f">add a final vowel &nbsp;— the master rule</div><div class="ex">important → importante · grand → grande · vert → verde · port → porto</div></div>
+    <div class="rule"><div class="f">cl / pl / fl / bl → chi / pi / fi / bi</div><div class="ex">clé → chiave · plein → pieno · fleur → fiore · blanc → bianco · place → piazza · plus → più</div></div>
+    <div class="rule"><div class="f">ch- → c-</div><div class="ex">chambre → camera · chaud → caldo · chien → cane · chanter → cantare · cher → caro</div></div>
+    <div class="rule"><div class="f">j- → gi-</div><div class="ex">jour → giorno · jardin → giardino · jaune → giallo · jouer → giocare</div></div>
+    <div class="rule"><div class="f">é- → s-</div><div class="ex">école → scuola · étudiant → studente · esprit → spirito</div></div>
+    <div class="rule"><div class="f">-eau → -ello</div><div class="ex">château → castello · chapeau → cappello · couteau → coltello</div></div>
+    <div class="rule"><div class="f">-age → -aggio</div><div class="ex">voyage → viaggio · fromage → formaggio · message → messaggio</div></div>
+    <div class="rule"><div class="f">-eur → -ore</div><div class="ex">couleur → colore · docteur → dottore · honneur → onore</div></div>
+    <div class="rule"><div class="f">-ance / -ence → -anza / -enza</div><div class="ex">distance → distanza · différence → differenza</div></div>
+    <div class="rule"><div class="f">-tion → -zione &nbsp;·&nbsp; -té → -tà &nbsp;·&nbsp; -ique → -ico &nbsp;·&nbsp; -aire → -ario &nbsp;·&nbsp; -eux → -oso</div><div class="ex">nation → nazione · qualité → qualità · musique → musica · nécessaire → necessario · curieux → curioso</div></div>
+    <div class="rule"><div class="f">ai / oi / ui + t → -tt-</div><div class="ex">fait → fatto · lait → latte · nuit → notte · huit → otto · toit → tetto · lit → letto</div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="sec fam-say" id="s4" data-name="Say it">
+  <div class="head"><span class="num">4</span><span><span class="hkick">Same fillers, every row</span><span class="htitle">The mix-and-match grid</span></span></div>
+  <div class="body">
+    <div class="sub">Wanting, needing, having to</div>
+    <div class="row"><div class="it">Vorrei <em>+ noun / inf</em></div><div class="en">I'd like</div></div>
+    <div class="row"><div class="it">Mi serve <em>+ noun</em></div><div class="en">I need — <em>Mi servono</em> for plural</div></div>
+    <div class="row"><div class="it">Ho bisogno di <em>+ noun / inf</em></div><div class="en">I need</div></div>
+    <div class="row"><div class="it">Devo <em>+ inf</em></div><div class="en">I have to</div></div>
+    <div class="row"><div class="it">Voglio <em>+ noun / inf</em></div><div class="en">I want — blunt, prefer Vorrei</div></div>
+    <div class="row"><div class="it">Preferisco <em>+ noun / inf</em></div><div class="en">I prefer</div></div>
+    <div class="row"><div class="it">Mi piace <em>+ noun / inf</em></div><div class="en">I like — <em>Mi piacciono</em> for plural</div></div>
+    <div class="row"><div class="it">Sto cercando <em>+ noun</em></div><div class="en">I'm looking for</div></div>
+
+    <div class="sub">Permission and ability</div>
+    <div class="row"><div class="it">Posso <em>+ inf</em> ?</div><div class="en">May I</div></div>
+    <div class="row"><div class="it">Si può <em>+ inf</em> ?</div><div class="en">Is one allowed to</div></div>
+    <div class="row"><div class="it">È possibile <em>+ inf</em> ?</div><div class="en">Is it possible to</div></div>
+    <div class="row"><div class="it">Può / Potrebbe <em>+ inf</em> ?</div><div class="en">Could you — Potrebbe is extra polite</div></div>
+    <div class="row"><div class="it">Sa dov'è <em>+ noun</em> ?</div><div class="en">Do you know where ___ is</div></div>
+    <div class="row"><div class="it">Mi può dire <em>+ question</em> ?</div><div class="en">Can you tell me</div></div>
+
+    <div class="sub">Naming, describing, judging</div>
+    <div class="row"><div class="it">Questo è / Questa è</div><div class="en">This is <em>+ noun / adj</em></div></div>
+    <div class="row"><div class="it">Sono <em>+ adj / noun</em></div><div class="en">I am</div></div>
+    <div class="row"><div class="it">È <em>+ adj</em> &nbsp;·&nbsp; Non è <em>+ adj</em></div><div class="en">It is / it isn't</div></div>
+    <div class="row"><div class="it">C'è / Ci sono <em>+ noun</em></div><div class="en">There is / there are</div></div>
+    <div class="row"><div class="it">Ho <em>+ noun</em></div><div class="en">I have</div></div>
+    <div class="row"><div class="it">Mi sembra <em>+ adj</em></div><div class="en">It seems ___ to me</div></div>
+
+    <div class="sub">Questions — no word order change, just raise your voice</div>
+    <div class="words">
+      <span class="w"><b>Chi</b> <s>who</s></span><span class="w"><b>Che / Cosa</b> <s>what</s></span>
+      <span class="w"><b>Quando</b> <s>when</s></span><span class="w"><b>Dove</b> <s>where</s></span>
+      <span class="w"><b>Come</b> <s>how</s></span><span class="w"><b>Quanto</b> <s>how much</s></span>
+      <span class="w"><b>Quale</b> <s>which</s></span><span class="w"><b>Perché</b> <s>why — and also "because"</s></span>
+    </div>
+    <div class="words">
+      <span class="w"><b>Cos'è?</b> <s>what is it</s></span><span class="w"><b>Com'è?</b> <s>how is it</s></span>
+      <span class="w"><b>Quanto costa?</b></span><span class="w"><b>A che ora?</b></span>
+      <span class="w"><b>Fino a che ora?</b> <s>until when</s></span>
+      <span class="w"><b>Quanto tempo ci vuole?</b> <s>how long does it take</s></span>
+      <span class="w"><b>Quanti / Quante?</b> <s>how many</s></span>
+      <span class="w"><b>Come funziona?</b> <s>how does it work</s></span>
+    </div>
+
+    <div class="sub">Time — no future tense needed</div>
+    <div class="note">Say the present tense and add a time word. <b>Domani vado a Roma</b> = I'm going tomorrow. Done.</div>
+    <div class="words">
+      <span class="w"><b>oggi</b> <s>today</s></span><span class="w"><b>domani</b> <s>tomorrow</s></span>
+      <span class="w"><b>ieri</b> <s>yesterday</s></span><span class="w"><b>adesso / ora</b> <s>now</s></span>
+      <span class="w"><b>dopo</b> <s>after, later</s></span><span class="w"><b>prima</b> <s>before</s></span>
+      <span class="w"><b>presto</b> <s>early, soon</s></span><span class="w"><b>tardi</b> <s>late</s></span>
+      <span class="w"><b>stasera</b> <s>tonight</s></span><span class="w"><b>fra due giorni</b> <s>in two days</s></span>
+      <span class="w"><b>la settimana prossima</b> <s>next week</s></span>
+    </div>
+
+    <div class="sub">Past — one pattern</div>
+    <div class="row"><div class="it">Ho <em>+ participle</em></div><div class="en">-are → -ato &nbsp;·&nbsp; -ere → -uto &nbsp;·&nbsp; -ire → -ito</div><div class="ex">Ho mangiato. Ho pagato. Ho perso il treno. Ho prenotato.</div></div>
+    <div class="row"><div class="it">Sono <em>+ participle</em></div><div class="en">For coming, going, being. Get this wrong and you are still perfectly understood.</div><div class="ex">Sono andato. Sono arrivato. Sono stato. Sono venuto.</div></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="sec fam-verb" id="s5" data-name="Wire it">
+  <div class="head"><span class="num">5</span><span><span class="hkick">The honest minimum</span><span class="htitle">Verb endings</span></span></div>
+  <div class="body">
+    <div class="note">Chop the <b>-are / -ere / -ire</b> and add:</div>
+    <table class="grid">
+      <tr><th></th><th>-are</th><th>-ere / -ire</th></tr>
+      <tr><td class="lab">I</td><td class="val">-o</td><td class="val">-o</td></tr>
+      <tr><td class="lab">you (polite), he, she</td><td class="val">-a</td><td class="val">-e</td></tr>
+      <tr><td class="lab">we</td><td class="val">-iamo</td><td class="val">-iamo</td></tr>
+      <tr><td class="lab">they</td><td class="val">-ano</td><td class="val">-ono</td></tr>
+    </table>
+    <div class="note">That's it. <b>parlo, parla, parliamo, parlano</b> · <b>vedo, vede, vediamo, vedono</b></div>
+    <div class="sub">The ten verbs that refuse to behave</div>
+    <table class="grid">
+      <tr><th></th><th>I</th><th>you-polite, he, she</th></tr>
+      <tr><td class="lab">be</td><td class="val">sono</td><td class="val">è</td></tr>
+      <tr><td class="lab">have</td><td class="val">ho</td><td class="val">ha</td></tr>
+      <tr><td class="lab">go</td><td class="val">vado</td><td class="val">va</td></tr>
+      <tr><td class="lab">do, make</td><td class="val">faccio</td><td class="val">fa</td></tr>
+      <tr><td class="lab">can</td><td class="val">posso</td><td class="val">può</td></tr>
+      <tr><td class="lab">want</td><td class="val">voglio → <em>Vorrei</em></td><td class="val">vuole</td></tr>
+      <tr><td class="lab">must</td><td class="val">devo</td><td class="val">deve</td></tr>
+      <tr><td class="lab">come</td><td class="val">vengo</td><td class="val">viene</td></tr>
+      <tr><td class="lab">say</td><td class="val">dico</td><td class="val">dice</td></tr>
+      <tr><td class="lab">know</td><td class="val">so</td><td class="val">sa</td></tr>
+    </table>
+    <div class="row"><div class="it">non <em>+ verb</em></div><div class="en">Negation. One word, in front. No second word needed.</div><div class="ex">Non capisco. Non c'è. Non lo so. Non è possibile.</div></div>
+    <div class="row"><div class="it">Stick the pronoun on the infinitive</div><div class="en">Drop its final -e, then add <b>-mi</b> me · <b>-lo / -la</b> it · <b>-ci</b> us · <b>-le</b> to her · <b>-gli</b> to him</div><div class="ex">Può aiutarmi. Vorrei provarlo. Posso vederla. Può dirmi.</div></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="sec fam-verb" id="s6" data-name="Wire it">
+  <div class="head"><span class="num">6</span><span><span class="hkick">And their fusions</span><span class="htitle">Prepositions</span></span></div>
+  <div class="body">
+    <div class="words">
+      <span class="w"><b>di</b> <s>of, from</s></span><span class="w"><b>a</b> <s>to, at</s></span>
+      <span class="w"><b>da</b> <s>from, since, by</s></span><span class="w"><b>in</b> <s>in</s></span>
+      <span class="w"><b>su</b> <s>on</s></span><span class="w"><b>per</b> <s>for</s></span>
+      <span class="w"><b>con</b> <s>with</s></span><span class="w"><b>tra / fra</b> <s>between, in (time)</s></span>
+    </div>
+    <div class="row"><div class="it">They fuse with the article</div><div class="en">Just smash them together</div><div class="ex">a + il = al · di + il = del · in + il = nel · da + il = dal · su + il = sul<br>Feminine: alla, della, nella, dalla, sulla · Plural: ai, dei, nei, dai, sui / alle, delle, nelle</div></div>
+    <div class="row"><div class="it">il / lo / la &nbsp;→&nbsp; i / gli / le</div><div class="en">Articles. <b>un / uno / una</b> for "a". Use lo/gli before s+consonant, z, and vowels: lo studente, gli amici. <b>Guess wrong and nobody cares.</b></div></div>
+    <div class="row"><div class="it">di &nbsp;vs&nbsp; a &nbsp;before an infinitive</div><div class="en">Most verbs take <b>di</b> — cerco di, penso di, finisco di, prima di. Motion and effort verbs take <b>a</b> — vado a, comincio a, riesco a. Wrong choice still lands.</div></div>
+    <div class="row"><div class="it">ci &nbsp;·&nbsp; ne</div><div class="en">Exactly French <b>y</b> and <b>en</b></div><div class="ex">Ci vado = j'y vais. Ne voglio due = j'en veux deux. Also <b>Ci vuole</b> = it takes (time, effort).</div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="sec fam-glue" id="s7" data-name="Glue">
+  <div class="head"><span class="num">7</span><span><span class="hkick">The real cost of Italian</span><span class="htitle">Words you cannot guess</span></span></div>
+  <div class="body">
+    <div class="note">Learn these and you sound fluent well beyond your grammar.</div>
+    <div class="row"><div class="it">anche</div><div class="en">also, too — not "también"</div></div>
+    <div class="row"><div class="it">ancora</div><div class="en">still, yet, again, more</div></div>
+    <div class="row"><div class="it">già</div><div class="en">already</div></div>
+    <div class="row"><div class="it">appena</div><div class="en">just now, as soon as, barely</div></div>
+    <div class="row"><div class="it">però</div><div class="en">but — interchangeable with <em>ma</em></div></div>
+    <div class="row"><div class="it">quindi / allora / dunque</div><div class="en">so, then — <em>allora</em> also means "right then…"</div></div>
+    <div class="row"><div class="it">magari</div><div class="en">maybe — or "if only!"</div></div>
+    <div class="row"><div class="it">proprio</div><div class="en">really, exactly, precisely</div></div>
+    <div class="row"><div class="it">davvero</div><div class="en">really? truly</div></div>
+    <div class="row"><div class="it">abbastanza &nbsp;·&nbsp; troppo</div><div class="en">enough, fairly &nbsp;·&nbsp; too much</div></div>
+    <div class="row"><div class="it">soltanto / solo</div><div class="en">only</div></div>
+    <div class="row"><div class="it">comunque &nbsp;·&nbsp; invece</div><div class="en">anyway &nbsp;·&nbsp; instead, on the other hand</div></div>
+    <div class="row"><div class="it">insomma</div><div class="en">in short — or "meh"</div></div>
+    <div class="row"><div class="it">ecco</div><div class="en">here it is, there you go — no equivalent anywhere</div></div>
+    <div class="row"><div class="it">qualche <em>+ singular</em></div><div class="en">some — <em>qualche giorno</em> = a few days</div></div>
+    <div class="words">
+      <span class="w"><b>qualcosa</b> <s>something</s></span><span class="w"><b>qualcuno</b> <s>someone</s></span>
+      <span class="w"><b>niente</b> <s>nothing</s></span><span class="w"><b>ogni</b> <s>every</s></span>
+      <span class="w"><b>tutto / tutti</b> <s>all</s></span><span class="w"><b>spesso</b> <s>often</s></span>
+      <span class="w"><b>mai</b> <s>never</s></span><span class="w"><b>sempre</b> <s>always</s></span>
+      <span class="w"><b>vicino / lontano</b> <s>near / far</s></span><span class="w"><b>dentro / fuori</b> <s>in / out</s></span>
+      <span class="w"><b>sopra / sotto</b> <s>above / below</s></span><span class="w"><b>circa</b> <s>about</s></span>
+      <span class="w"><b>almeno</b> <s>at least</s></span>
+    </div>
+    <div class="sub">Street noises</div>
+    <div class="words">
+      <span class="w"><b>Dai!</b> <s>come on</s></span><span class="w"><b>Boh.</b> <s>dunno</s></span>
+      <span class="w"><b>Mica male.</b> <s>not bad</s></span><span class="w"><b>Certo.</b> <s>of course</s></span>
+      <span class="w"><b>Va bene.</b> <s>ok</s></span><span class="w"><b>Volentieri!</b> <s>gladly</s></span>
+      <span class="w"><b>Basta.</b> <s>enough</s></span><span class="w"><b>Pronto?</b> <s>hello — phone</s></span>
+      <span class="w"><b>Permesso</b> <s>may I get past</s></span>
+      <span class="w"><b>Prego</b> <s>you're welcome / go ahead / please do</s></span>
+    </div>
+    <div class="sub">Comparisons and counting</div>
+    <div class="row"><div class="it">più ___ di &nbsp;·&nbsp; meno ___ di &nbsp;·&nbsp; il più ___</div><div class="en">more than · less than · the most &nbsp;·&nbsp; <b>un po' di</b> = a bit of</div></div>
+    <div class="row"><div class="it">uno due tre quattro cinque sei sette otto nove dieci</div><div class="en">venti 20 · trenta 30 · cento 100 · mille 1000</div></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="sec fam-fix" id="s8" data-name="Rescue">
+  <div class="head"><span class="num">8</span><span><span class="hkick">Memorize verbatim — these buy you time</span><span class="htitle">The repair kit</span></span></div>
+  <div class="body">
+    <div class="row"><div class="it">Scusi</div><div class="en">Excuse me — polite. <b>Scusa</b> to a friend.</div></div>
+    <div class="row"><div class="it">Non ho capito.</div><div class="en">I didn't get that.</div></div>
+    <div class="row"><div class="it">Può ripetere, per favore?</div><div class="en">Can you repeat that?</div></div>
+    <div class="row"><div class="it">Più lentamente, per favore.</div><div class="en">Slower, please.</div></div>
+    <div class="row"><div class="it">Come si dice ___ in italiano?</div><div class="en">How do you say ___ ?</div></div>
+    <div class="row"><div class="it">Cosa vuol dire ___ ?</div><div class="en">What does ___ mean?</div></div>
+    <div class="row"><div class="it">Come si chiama questo?</div><div class="en">What's this called?</div></div>
+    <div class="row"><div class="it">Parlo poco italiano.</div><div class="en">I speak little Italian.</div></div>
+    <div class="row"><div class="it">Parla inglese / francese / spagnolo?</div><div class="en">Do you speak…?</div></div>
+    <div class="row"><div class="it">Va bene così?</div><div class="en">Is this ok?</div></div>
+    <div class="row"><div class="it">Mi dispiace.</div><div class="en">I'm sorry — regret. Different from <em>Scusi</em>.</div></div>
+    <div class="row"><div class="it">Mi sono perso.</div><div class="en">I'm lost.</div></div>
+    <div class="row"><div class="it">Il conto, per favore.</div><div class="en">The bill.</div></div>
+    <div class="row"><div class="it">Mi può aiutare?</div><div class="en">Can you help me?</div></div>
+    <div class="sub">Two free superpowers</div>
+    <div class="row"><div class="it">-issimo</div><div class="en">Universal intensifier. Slap it on any adjective — native, effortless, always correct.</div><div class="ex">bellissimo · buonissimo · carissimo · lentissimo</div></div>
+    <div class="row"><div class="it">-ino</div><div class="en">Universal softener. Makes it small and friendly.</div><div class="ex">un caffettino · un momentino · un pochino</div></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="sec fam-trap" id="s9" data-name="Hazard">
+  <div class="head"><span class="num">9</span><span><span class="hkick">Where Spanish or French betrays you</span><span class="htitle">False friends</span></span></div>
+  <div class="body">
+    <div class="trap"><div class="trapIt">caldo</div><div class="trapBox"><div class="trapReal">hot</div><div class="trapWhy">Spanish <em>caldo</em> = broth. French <em>chaud</em> saves you.</div></div></div>
+    <div class="trap"><div class="trapIt">burro</div><div class="trapBox"><div class="trapReal">butter</div><div class="trapWhy">Not a donkey.</div></div></div>
+    <div class="trap"><div class="trapIt">olio · aceto</div><div class="trapBox"><div class="trapReal">oil · vinegar</div><div class="trapWhy">Spanish <em>aceite</em> = oil, so you reach for the wrong bottle.</div></div></div>
+    <div class="trap"><div class="trapIt">salire</div><div class="trapBox"><div class="trapReal">to go up</div><div class="trapWhy">French <em>salir</em> = to dirty.</div></div></div>
+    <div class="trap"><div class="trapIt">guardare</div><div class="trapBox"><div class="trapReal">to look at</div><div class="trapWhy">French <em>garder</em> = to keep.</div></div></div>
+    <div class="trap"><div class="trapIt">cercare</div><div class="trapBox"><div class="trapReal">to look for</div><div class="trapWhy">Spanish <em>cerca</em> = near.</div></div></div>
+    <div class="trap"><div class="trapIt">tenere</div><div class="trapBox"><div class="trapReal">to hold</div><div class="trapWhy">Spanish <em>tener</em> = to have. Italian "have" is <b>avere</b>.</div></div></div>
+    <div class="trap"><div class="trapIt">camera</div><div class="trapBox"><div class="trapReal">room</div><div class="trapWhy">The device is a <em>macchina fotografica</em>.</div></div></div>
+    <div class="trap"><div class="trapIt">negozio</div><div class="trapBox"><div class="trapReal">shop</div><div class="trapWhy">Not a business deal.</div></div></div>
+    <div class="trap"><div class="trapIt">magazzino</div><div class="trapBox"><div class="trapReal">warehouse</div><div class="trapWhy">Not a magazine.</div></div></div>
+    <div class="trap"><div class="trapIt">parlare</div><div class="trapBox"><div class="trapReal">to speak</div><div class="trapWhy">Not <em>hablar</em>.</div></div></div>
+    <div class="trap"><div class="trapIt">tavolo</div><div class="trapBox"><div class="trapReal">table</div><div class="trapWhy"><em>Mesa</em> does not exist.</div></div></div>
+    <div class="trap"><div class="trapIt">finestra</div><div class="trapBox"><div class="trapReal">window</div><div class="trapWhy">Not <em>ventana</em>.</div></div></div>
+    <div class="trap"><div class="trapIt">soldi</div><div class="trapBox"><div class="trapReal">money</div><div class="trapWhy">Not <em>dinero</em>.</div></div></div>
+    <div class="sub">On signs and doors — zero guessability, high consequence</div>
+    <div class="words">
+      <span class="w"><b>Vietato</b> <s>forbidden</s></span><span class="w"><b>Spingere / Tirare</b> <s>push / pull</s></span>
+      <span class="w"><b>Uscita</b> <s>exit</s></span><span class="w"><b>Ingresso</b> <s>entrance</s></span>
+      <span class="w"><b>Cassa</b> <s>checkout</s></span><span class="w"><b>Chiuso / Aperto</b> <s>closed / open</s></span>
+      <span class="w"><b>Guasto</b> <s>out of order</s></span><span class="w"><b>Sciopero</b> <s>strike — check this one</s></span>
+      <span class="w"><b>Fermata</b> <s>stop</s></span><span class="w"><b>Binario</b> <s>track, platform</s></span>
+      <span class="w"><b>Biglietto</b> <s>ticket</s></span><span class="w"><b>Saldi</b> <s>sales</s></span>
+      <span class="w"><b>Bagno</b> <s>toilet</s></span><span class="w"><b>Chiave</b> <s>key</s></span>
+      <span class="w"><b>Scontrino</b> <s>receipt</s></span>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="sec fam-say" id="s10" data-name="Say it">
+  <div class="head"><span class="num">10</span><span><span class="hkick">Fluency is chaining frames, not knowing more words</span><span class="htitle">The stacking move</span></span></div>
+  <div class="body">
+    <div class="stack"><b>Scusi, sa dov'è</b> la stazione?</div>
+    <div class="stack"><b>Scusi, è possibile</b> pagare <b>con</b> la carta?</div>
+    <div class="stack"><b>Vorrei</b> vedere la camera, <b>e poi, magari,</b> prenotare <b>per</b> due notti.</div>
+    <div class="stack"><b>Non ho capito — può</b> ripetere <b>più lentamente, per favore?</b></div>
+    <div class="stack"><b>C'è</b> qualcosa <b>di</b> più economico? <b>Questo è troppo</b> caro.</div>
+    <div class="stack"><b>Ho</b> prenotato <b>per</b> stasera, <b>ma</b> sono <b>un po'</b> in ritardo.</div>
+  </div>
+</section>
+
+<div class="foot"><b>Your operating rule out there:</b> start with <em>Scusi</em>, get the noun or infinitive out of your mouth, add <em>per favore</em>, and let intonation do the rest. Wrong article, wrong gender, wrong auxiliary — all invisible. Silence is the only real error.</div>
+
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var secs=[].slice.call(document.querySelectorAll('.sec'));
+  var now=document.getElementById('now');
+  var find=document.getElementById('find');
+  var empty=document.getElementById('empty');
+
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var t=document.getElementById(c.dataset.go);
+      if(t) t.scrollIntoView({block:'start'});
+    });
+  });
+
+  function mark(id){
+    chips.forEach(function(c){c.classList.toggle('on',c.dataset.go===id);});
+    var s=document.getElementById(id);
+    if(s) now.textContent=s.dataset.name;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) mark(e.target.id); });
+    },{rootMargin:'-116px 0px -70% 0px'});
+    secs.forEach(function(s){io.observe(s);});
+  }
+
+  var units=[].slice.call(document.querySelectorAll('.row,.rule,.trap,.words,.stack,.grid tr'));
+  units.forEach(function(u){ u.dataset.t=(u.textContent||'').toLowerCase(); });
+
+  find.addEventListener('input',function(){
+    var q=find.value.trim().toLowerCase();
+    if(!q){
+      units.forEach(function(u){u.classList.remove('hidden');});
+      secs.forEach(function(s){s.classList.remove('hidden');});
+      document.querySelectorAll('.sub,.note').forEach(function(n){n.classList.remove('hidden');});
+      empty.style.display='none';
+      return;
+    }
+    document.querySelectorAll('.sub,.note').forEach(function(n){n.classList.add('hidden');});
+    var any=false;
+    secs.forEach(function(s){
+      var hit=false;
+      [].slice.call(s.querySelectorAll('.row,.rule,.trap,.words,.stack,.grid tr')).forEach(function(u){
+        var m=u.dataset.t.indexOf(q)>-1;
+        u.classList.toggle('hidden',!m);
+        if(m) hit=true;
+      });
+      s.classList.toggle('hidden',!hit);
+      if(hit) any=true;
+    });
+    empty.style.display=any?'none':'block';
+  });
+})();
+</script>
+</body>
+</html>
